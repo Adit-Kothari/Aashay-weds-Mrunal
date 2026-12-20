@@ -323,11 +323,11 @@ html:not(.js) .hint,html:not(.js) .nav,html:not(.js) .sec .caps,html:not(.js) #c
   <h2 class="d rv fade">The celebrations</h2>
   <div class="row" id="fnRow" tabindex="0" aria-label="Wedding functions"><div class="fnw"><button class="fn" type="button" data-i="0" aria-label="Open Kum-Kum details">
   <figure class="ph art has" data-n="24" data-d="Kum-Kum art" style="--op: center bottom;"><img src="art/w-blossom.webp" alt=""></figure>
-  <span class="tx"><span class="d day">27th</span><span class="mo">Jan 2027 · Wednesday</span><span class="d nm">Kum-Kum</span><span class="tm"><span>10:30 am onwards</span></span><span class="tm">at New Mahavir Bhavan, Jamner</span></span></button></div><div class="fnw"><button class="fn" type="button" data-i="1" aria-label="Open Raas Garba details">
+  <span class="tx"><span class="d day">27<sup>th</sup></span><span class="mo">Jan 2027 · Wednesday</span><span class="d nm">Kum-Kum</span><span class="tm"><span>10:30 am onwards</span></span><span class="tm">at New Mahavir Bhavan, Jamner</span></span></button></div><div class="fnw"><button class="fn" type="button" data-i="1" aria-label="Open Raas Garba details">
   <figure class="ph art has" data-n="10" data-d="Raas Garba art" style="--op: center bottom;"><img src="art/w-peacock.webp" alt=""></figure>
-  <span class="tx"><span class="d day">28th</span><span class="mo">Jan 2027 · Thursday</span><span class="ln">An evening of raas and garba</span><span class="d nm">Raas Garba</span><span class="tm"><span>7:00 pm to 10:00 pm</span></span><span class="tm">at Surbhi Lawn, Ajanta Road, Jalgaon</span></span></button></div><div class="fnw"><button class="fn" type="button" data-i="2" aria-label="Open Shubh Vivah details">
+  <span class="tx"><span class="d day">28<sup>th</sup></span><span class="mo">Jan 2027 · Thursday</span><span class="ln">An evening of raas and garba</span><span class="d nm">Raas Garba</span><span class="tm"><span>7:00 pm to 10:00 pm</span></span><span class="tm">at Surbhi Lawn, Ajanta Road, Jalgaon</span></span></button></div><div class="fnw"><button class="fn" type="button" data-i="2" aria-label="Open Shubh Vivah details">
   <figure class="ph art has" data-n="11" data-d="Shubh Vivah art" style="--op: center bottom;"><img src="art/w-pavilion.webp" alt=""></figure>
-  <span class="tx"><span class="d day">29th</span><span class="mo">Jan 2027 · Friday</span><span class="ln">Vikram Samvat 2083, Paush Vad Ashtami</span><span class="d nm">Shubh Vivah</span><span class="tm"><span><b>Baraat Aagman</b> · 11:00 am</span><span><b>Hast Milap (Phere)</b> · 12:39 pm</span><span><b>Bhojan Samaroh</b> · 1:00–3:00 pm</span><span><b>Baraat Bidai</b> · 5:50 pm</span></span><span class="tm">at Surbhi Lawn, Ajanta Road, Jalgaon</span></span></button></div></div>
+  <span class="tx"><span class="d day">29<sup>th</sup></span><span class="mo">Jan 2027 · Friday</span><span class="ln">Vikram Samvat 2083, Paush Vad Ashtami</span><span class="d nm">Shubh Vivah</span><span class="tm"><span><b>Baraat Aagman</b> · 11:00 am</span><span><b>Hast Milap (Phere)</b> · 12:39 pm</span><span><b>Bhojan Samaroh</b> · 1:00–3:00 pm</span><span><b>Baraat Bidai</b> · 5:50 pm</span></span><span class="tm">at Surbhi Lawn, Ajanta Road, Jalgaon</span></span></button></div></div>
   <div class="nav"><button class="ar" data-dir="-1" aria-label="Previous function">‹</button><div class="dots"></div><button class="ar" data-dir="1" aria-label="Next function">›</button></div>
 </section>
 
@@ -405,7 +405,7 @@ html:not(.js) .hint,html:not(.js) .nav,html:not(.js) .sec .caps,html:not(.js) #c
 <section class="card" id="c10">
   <img class="bg" src="art/bg-palace.webp" alt="">
   <div class="z rv fade">
-    <p class="caps">The venue</p>
+    <p class="caps">Venue</p>
     <h2 class="d" style="font-size:10cqw;margin:3cqw 0">Surbhi<br>Lawn</h2>
     <p style="font-size:max(14px,4.3cqw)">Ajanta Road,<br>Jalgaon, Maharashtra</p>
     <p class="it" style="font-size:max(14px,4.2cqw);margin-top:3cqw">Venue of the Shubh Vivah<br>Friday, 29th January 2027</p>
@@ -477,6 +477,11 @@ html:not(.js) .hint,html:not(.js) .nav,html:not(.js) .sec .caps,html:not(.js) #c
 #c5 .nav{margin-bottom:-2cqw}
 #c6 .pw{width:44cqw}
 </style>
+<style>
+/* ordinal on its own, small and raised; dates line up across function cards */
+.fn .day sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:.04em;letter-spacing:.03em}
+#c5 .fn .tx{justify-content:flex-start!important;padding-top:10cqw!important}
+</style>
 <!-- OVERLAYS -->
 <style>
 .ov{position:fixed;inset:0;z-index:40;background:#2c2814cc;display:none;align-items:center;justify-content:center;padding:16px}
@@ -521,7 +526,7 @@ const PRE=[12,13,14,15,16,17];
 const $=s=>document.querySelector(s);
 const fnTile=(f,i)=>`<button class="fn" type="button" data-i="${i}" aria-label="Open ${f.nm} details">
   <figure class="ph art" data-n="${f.n}" data-d="${f.d}"></figure>
-  <span class="tx"><span class="d day">${f.day}</span><span class="mo">${f.mo}</span>${f.ln?`<span class="ln">${f.ln}</span>`:''}<span class="d nm">${f.nm}</span><span class="tm">${f.tm.map(([a,b])=>`<span>${a?`<b>${a}</b> · ${b}`:b}</span>`).join('')}</span>${f.at?`<span class="tm">at ${f.at}</span>`:''}</span></button>`;
+  <span class="tx"><span class="d day">${f.day.replace(/(\d+)(st|nd|rd|th)/,'$1<sup>$2</sup>')}</span><span class="mo">${f.mo}</span>${f.ln?`<span class="ln">${f.ln}</span>`:''}<span class="d nm">${f.nm}</span><span class="tm">${f.tm.map(([a,b])=>`<span>${a?`<b>${a}</b> · ${b}`:b}</span>`).join('')}</span>${f.at?`<span class="tm">at ${f.at}</span>`:''}</span></button>`;
 const pill=f=>!f.theme?'':`<span class="pill"><span>Colour theme: ${f.theme}</span><span class="dt">${f.dots.map(c=>`<i style="background:${c}"></i>`).join('')}</span></span>`;
 if(!$('#fnRow').children.length)$('#fnRow').innerHTML=FNS.map((f,i)=>`<div class="fnw">${fnTile(f,i)}${pill(f)}</div>`).join('');
 if(!$('#pwRow').children.length)$('#pwRow').innerHTML=PRE.map((n,i)=>`<button class="pw" type="button" data-n="${n}" aria-label="Pre-wedding photo ${i+1}"><figure class="ph" data-n="${n}" data-d="Pre-wedding photo ${i+1}"></figure></button>`).join('');
