@@ -603,5 +603,32 @@ sc.addEventListener('keydown',e=>{if(e.target===sc&&(e.key==='Enter'||e.key===' 
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#wishName,#wishMsg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- ===== MUSIC ===== -->
+<audio id="bgm" src="https://adit-kothari.github.io/Aashay-weds-Mrunal/song.mp3" autoplay loop preload="auto" playsinline></audio>
+<script>
+(function(){
+  var a = document.getElementById('bgm');
+  a.volume = 0.6;            // loudness: 0.0 to 1.0
+  var START_AT = 0;          // seconds to skip at the start, e.g. 80 = 1:20
+  var playing = false;
+  function tryPlay(){
+    if (playing) return;
+    if (START_AT && a.currentTime < START_AT) a.currentTime = START_AT;
+    var p = a.play();
+    if (p && p.then) p.then(function(){ playing = true; stop(); }).catch(function(){});
+  }
+  tryPlay();
+  a.addEventListener('canplay', tryPlay, { once: true });
+  window.addEventListener('load', tryPlay);
+  var evts = ['pointerdown','touchstart','touchend','click','keydown'];
+  function onFirst(){ tryPlay(); }
+  evts.forEach(function(e){ document.addEventListener(e, onFirst, { passive: true }); });
+  function stop(){ evts.forEach(function(e){ document.removeEventListener(e, onFirst); }); }
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) a.pause(); else if (playing) a.play().catch(function(){});
+  });
+})();
+</script>
+<!-- ===== END MUSIC ===== -->
 </body>
 </html>
