@@ -605,5 +605,50 @@ sc.addEventListener('keydown',e=>{if(e.target===sc&&(e.key==='Enter'||e.key===' 
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#wishName,#wishMsg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- ===== MUSIC ===== -->
+<audio id="bgm" src="https://adit-kothari.github.io/Aashay-weds-Mrunal/song.mp3" loop preload="auto"></audio>
+<button id="musicBtn" type="button" aria-label="Music on or off">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+<style>
+  #musicBtn{position:fixed;right:14px;bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;
+    border:1.5px solid #a9822f;background:#fcf6eaee;color:#8a6420;display:grid;place-items:center;
+    box-shadow:0 2px 10px #0002;cursor:pointer;opacity:.55;transition:opacity .3s}
+  #musicBtn svg{width:20px;height:20px}
+  #musicBtn.on{opacity:1;animation:mpulse 2.4s ease-in-out infinite}
+  @keyframes mpulse{50%{box-shadow:0 0 0 6px #a9822f22}}
+</style>
+<script>
+(function(){
+  var a = document.getElementById('bgm'), b = document.getElementById('musicBtn'), started = false;
+  a.volume = 0.6;            // loudness: 0.0 (silent) to 1.0 (full)
+  var START_AT = 0;          // seconds to skip at the start, e.g. 80 = start at 1:20
+
+  function play(){
+    if (!a.currentTime && START_AT) a.currentTime = START_AT;
+    a.play().then(function(){ b.classList.add('on'); }).catch(function(){});
+  }
+  function first(e){
+    if (started || (e && e.target.closest && e.target.closest('#musicBtn'))) return;
+    started = true; play();
+  }
+  // start on the first tap anywhere, including tapping the scroll open
+  document.addEventListener('pointerdown', first);
+  document.addEventListener('touchend', first);
+
+  // on/off button
+  b.addEventListener('click', function(e){
+    e.stopPropagation(); started = true;
+    if (a.paused){ play(); } else { a.pause(); b.classList.remove('on'); }
+  });
+
+  // pause when the guest switches app or tab, resume when they come back
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) a.pause();
+    else if (b.classList.contains('on')) a.play().catch(function(){});
+  });
+})();
+</script>
+<!-- ===== END MUSIC ===== -->
 </body>
 </html>
